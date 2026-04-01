@@ -15,6 +15,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        hero: "hero-gradient text-primary-foreground shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-lg font-semibold",
+        work: "bg-card text-foreground border-2 border-primary/20 hover:border-primary hover:bg-primary/5 card-shadow transition-all duration-300 text-base font-medium",
+        subject: "bg-card text-foreground border border-border hover:border-primary hover:bg-primary/5 card-shadow transition-all duration-200 font-medium",
+        success: "bg-success text-success-foreground hover:bg-success/90",
       },
       size: {
         default: "h-10 px-4 py-2",
