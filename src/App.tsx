@@ -3,8 +3,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import Index from "./pages/Index";
+import WorkTypeSelect from "./pages/WorkTypeSelect";
+import SubjectSelect from "./pages/SubjectSelect";
+import UploadAnswer from "./pages/UploadAnswer";
+import ResultPage from "./pages/ResultPage";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -16,7 +20,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/ish-turi" element={<WorkTypeSelect />} />
+          <Route path="/fan-tanlash/:workType" element={<SubjectSelect />} />
+          <Route path="/yuklash/:workType/:subject" element={<UploadAnswer />} />
+          <Route path="/natija" element={<ResultPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

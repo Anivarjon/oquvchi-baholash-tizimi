@@ -1,16 +1,31 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.png";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 animate-fade-in">
+      <div className="flex flex-col items-center gap-8 max-w-md w-full text-center">
+        <img src={logo} alt="Ustoz Yordamchi logosi" width={160} height={160} className="animate-scale-in" />
+        <div>
+          <h1 className="text-3xl font-extrabold text-foreground mb-2">Ustoz Yordamchi</h1>
+          <p className="text-muted-foreground text-base">
+            O'qituvchi ishini osonlashtiruvchi zamonaviy platforma
+          </p>
+        </div>
+        <Button
+          variant="hero"
+          size="lg"
+          className="w-full max-w-xs py-6 rounded-xl text-xl"
+          onClick={() => navigate("/ish-turi")}
+        >
+          Boshlash
+        </Button>
+      </div>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
