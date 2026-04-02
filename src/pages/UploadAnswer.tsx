@@ -42,6 +42,7 @@ const UploadAnswer = () => {
           image,
           subject: decodeURIComponent(subject || ""),
           workType: workTypeLabels[workType || ""] || workType,
+          grade: parseInt(grade || "5"),
         },
       });
       if (error) throw error;
