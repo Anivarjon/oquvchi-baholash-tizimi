@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index";
 import WorkTypeSelect from "./pages/WorkTypeSelect";
 import SubjectSelect from "./pages/SubjectSelect";
+import GradeSelect from "./pages/GradeSelect";
 import UploadAnswer from "./pages/UploadAnswer";
 import ResultPage from "./pages/ResultPage";
 import NotFound from "./pages/NotFound";
@@ -22,7 +23,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/ish-turi" element={<WorkTypeSelect />} />
           <Route path="/fan-tanlash/:workType" element={<SubjectSelect />} />
-          <Route path="/yuklash/:workType/:subject" element={<UploadAnswer />} />
+          <Route path="/sinf-tanlash/:workType/:subject" element={<GradeSelect />} />
+          <Route path="/yuklash/:workType/:subject/:grade" element={<UploadAnswer />} />
           <Route path="/natija" element={<ResultPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -11,11 +11,12 @@ const workTypeLabels: Record<string, string> = {
   "nazorat-ishi": "Nazorat ishi",
   "mustaqil-ish": "Mustaqil ish",
   "loyiha-ishi": "Loyiha ishi",
+  "yozuv-tekshiruvi": "Yozuv tekshiruvi",
 };
 
 const UploadAnswer = () => {
   const navigate = useNavigate();
-  const { workType, subject } = useParams();
+  const { workType, subject, grade } = useParams();
   const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -41,6 +42,7 @@ const UploadAnswer = () => {
           image,
           subject: decodeURIComponent(subject || ""),
           workType: workTypeLabels[workType || ""] || workType,
+          grade: parseInt(grade || "5"),
         },
       });
       if (error) throw error;
@@ -49,6 +51,7 @@ const UploadAnswer = () => {
           result: data,
           subject: decodeURIComponent(subject || ""),
           workType: workTypeLabels[workType || ""] || workType,
+          grade: parseInt(grade || "5"),
         },
       });
     } catch (err: any) {
@@ -67,7 +70,7 @@ const UploadAnswer = () => {
         </Button>
         <h2 className="text-2xl font-bold text-foreground mb-1">Javobni yuklang</h2>
         <p className="text-muted-foreground mb-6">
-          {workTypeLabels[workType || ""]} · {decodeURIComponent(subject || "")}
+          {workTypeLabels[workType || ""]} · {decodeURIComponent(subject || "")} · {grade}-sinf
         </p>
 
         {image ? (
