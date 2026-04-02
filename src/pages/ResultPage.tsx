@@ -32,7 +32,7 @@ const ResultPage = () => {
             </div>
             <div>
               <h2 className="text-xl font-bold text-foreground">Natija</h2>
-              <p className="text-sm text-muted-foreground">{workType} · {subject}</p>
+              <p className="text-sm text-muted-foreground">{workType} · {subject} · {grade}-sinf</p>
             </div>
           </div>
 
