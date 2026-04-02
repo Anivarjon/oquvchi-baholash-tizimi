@@ -23,7 +23,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/ish-turi" element={<WorkTypeSelect />} />
           <Route path="/fan-tanlash/:workType" element={<SubjectSelect />} />
-          <Route path="/yuklash/:workType/:subject" element={<UploadAnswer />} />
+          <Route path="/sinf-tanlash/:workType/:subject" element={<GradeSelect />} />
+          <Route path="/yuklash/:workType/:subject/:grade" element={<UploadAnswer />} />
           <Route path="/natija" element={<ResultPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

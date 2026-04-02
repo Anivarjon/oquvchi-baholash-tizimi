@@ -70,7 +70,7 @@ const UploadAnswer = () => {
         </Button>
         <h2 className="text-2xl font-bold text-foreground mb-1">Javobni yuklang</h2>
         <p className="text-muted-foreground mb-6">
-          {workTypeLabels[workType || ""]} · {decodeURIComponent(subject || "")}
+          {workTypeLabels[workType || ""]} · {decodeURIComponent(subject || "")} · {grade}-sinf
         </p>
 
         {image ? (
