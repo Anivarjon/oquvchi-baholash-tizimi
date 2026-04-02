@@ -41,13 +41,13 @@ const SubjectSelect = () => {
           {workTypeLabels[workType || ""] || ""} uchun fan
         </p>
         <div className="grid grid-cols-2 gap-3">
-          {subjects.map((sub, i) => (
+          {(workType === "yozuv-tekshiruvi" ? writingSubjects : allSubjects).map((sub, i) => (
             <Button
               key={sub}
               variant="subject"
               className="py-4 rounded-xl animate-scale-in"
               style={{ animationDelay: `${i * 50}ms`, animationFillMode: "both" }}
-              onClick={() => navigate(`/yuklash/${workType}/${encodeURIComponent(sub)}`)}
+              onClick={() => navigate(`/sinf-tanlash/${workType}/${encodeURIComponent(sub)}`)}
             >
               {sub}
             </Button>

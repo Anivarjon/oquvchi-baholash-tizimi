@@ -15,14 +15,24 @@ const Index = () => {
             O'qituvchi ishini osonlashtiruvchi zamonaviy platforma
           </p>
         </div>
-        <Button
-          variant="hero"
-          size="lg"
-          className="w-full max-w-xs py-6 rounded-xl text-xl"
-          onClick={() => navigate("/ish-turi")}
-        >
-          Boshlash
-        </Button>
+        <div className="flex flex-col gap-3 w-full max-w-xs">
+          <Button
+            variant="hero"
+            size="lg"
+            className="w-full py-6 rounded-xl text-xl"
+            onClick={() => navigate("/ish-turi")}
+          >
+            Boshlash
+          </Button>
+          <Button
+            variant="work"
+            size="lg"
+            className="w-full py-5 rounded-xl text-lg gap-2"
+            onClick={() => navigate("/fan-tanlash/yozuv-tekshiruvi")}
+          >
+            ✍️ Yozuv tekshiruvi
+          </Button>
+        </div>
       </div>
     </div>
   );
