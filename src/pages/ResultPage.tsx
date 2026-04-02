@@ -6,9 +6,6 @@ const ResultPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { result, subject, workType } = location.state || {};
-  const [showParentForm, setShowParentForm] = useState(false);
-  const [parentUsername, setParentUsername] = useState("");
-  const [sending, setSending] = useState(false);
 
   if (!result) {
     return (
