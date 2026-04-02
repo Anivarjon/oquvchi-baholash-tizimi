@@ -76,56 +76,13 @@ const ResultPage = () => {
           )}
         </div>
 
-        {!showParentForm ? (
-          <div className="flex flex-col gap-3">
-            <Button
-              variant="hero"
-              className="w-full py-5 rounded-xl"
-              onClick={() => setShowParentForm(true)}
-            >
-              <MessageSquare className="mr-2" size={20} />
-              Ota-onaga natijani yuborish
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full py-4 rounded-xl"
-              onClick={() => navigate("/ish-turi")}
-            >
-              Yangi tekshiruv
-            </Button>
-          </div>
-        ) : (
-          <div className="bg-card rounded-2xl p-5 card-shadow animate-slide-up">
-            <p className="font-medium mb-3">Ota-ona Telegram username kiriting</p>
-            <p className="text-sm text-muted-foreground mb-3">
-              @ belgisi bilan yoki belgisiz kiriting
-            </p>
-            <Input
-              placeholder="@username"
-              value={parentUsername}
-              onChange={(e) => setParentUsername(e.target.value)}
-              className="mb-3 rounded-lg"
-            />
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                className="flex-1"
-                onClick={() => setShowParentForm(false)}
-              >
-                Bekor qilish
-              </Button>
-              <Button
-                variant="hero"
-                className="flex-1"
-                onClick={handleSendToParent}
-                disabled={sending}
-              >
-                <Send className="mr-1" size={16} />
-                {sending ? "Yuborilmoqda..." : "Yuborish"}
-              </Button>
-            </div>
-          </div>
-        )}
+        <Button
+          variant="outline"
+          className="w-full py-4 rounded-xl"
+          onClick={() => navigate("/ish-turi")}
+        >
+          Yangi tekshiruv
+        </Button>
       </div>
     </div>
   );
