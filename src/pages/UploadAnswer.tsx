@@ -11,6 +11,7 @@ const workTypeLabels: Record<string, string> = {
   "nazorat-ishi": "Nazorat ishi",
   "mustaqil-ish": "Mustaqil ish",
   "loyiha-ishi": "Loyiha ishi",
+  "yozuv-tekshiruvi": "Yozuv tekshiruvi",
 };
 
 const UploadAnswer = () => {
