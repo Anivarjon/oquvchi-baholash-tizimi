@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 
-const subjects = [
+const allSubjects = [
   "Matematika",
   "Ona tili",
   "Adabiyot",
@@ -14,6 +14,8 @@ const subjects = [
   "Informatika",
   "Ingliz tili",
 ];
+
+const writingSubjects = ["Ona tili", "Adabiyot", "Ingliz tili"];
 
 const workTypeLabels: Record<string, string> = {
   "sinf-ishi": "Sinf ishi",
