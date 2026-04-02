@@ -1,18 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Send, MessageSquare, CheckCircle2, AlertTriangle } from "lucide-react";
-import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
-import { Input } from "@/components/ui/input";
+import { ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 
 const ResultPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { result, subject, workType } = location.state || {};
-  const [showParentForm, setShowParentForm] = useState(false);
-  const [parentUsername, setParentUsername] = useState("");
-  const [sending, setSending] = useState(false);
 
   if (!result) {
     return (
@@ -24,34 +17,6 @@ const ResultPage = () => {
       </div>
     );
   }
-
-  const handleSendToParent = async () => {
-    if (!parentUsername.trim()) {
-      toast.error("Iltimos, ota-ona Telegram username kiriting!");
-      return;
-    }
-    setSending(true);
-    try {
-      const message = `📚 *${workType} - ${subject}*\n\n` +
-        `📊 Baho: *${result.grade}*\n\n` +
-        `✅ To'g'ri javoblar: ${result.correct || "-"}\n` +
-        `❌ Xatolar: ${result.errors || "-"}\n\n` +
-        `💡 Tavsiyalar:\n${result.recommendations || "-"}\n\n` +
-        `📝 Kamchiliklar:\n${result.weaknesses || "-"}`;
-
-      const { error } = await supabase.functions.invoke("send-telegram", {
-        body: { username: parentUsername.trim(), message },
-      });
-      if (error) throw error;
-      toast.success("Natija ota-onaga yuborildi!");
-      setShowParentForm(false);
-    } catch (err: any) {
-      console.error(err);
-      toast.error("Xatolik yuz berdi. Telegram username to'g'riligini tekshiring.");
-    } finally {
-      setSending(false);
-    }
-  };
 
   return (
     <div className="min-h-screen flex flex-col px-4 py-8 animate-fade-in">
@@ -111,56 +76,13 @@ const ResultPage = () => {
           )}
         </div>
 
-        {!showParentForm ? (
-          <div className="flex flex-col gap-3">
-            <Button
-              variant="hero"
-              className="w-full py-5 rounded-xl"
-              onClick={() => setShowParentForm(true)}
-            >
-              <MessageSquare className="mr-2" size={20} />
-              Ota-onaga natijani yuborish
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full py-4 rounded-xl"
-              onClick={() => navigate("/ish-turi")}
-            >
-              Yangi tekshiruv
-            </Button>
-          </div>
-        ) : (
-          <div className="bg-card rounded-2xl p-5 card-shadow animate-slide-up">
-            <p className="font-medium mb-3">Ota-ona Telegram username kiriting</p>
-            <p className="text-sm text-muted-foreground mb-3">
-              @ belgisi bilan yoki belgisiz kiriting
-            </p>
-            <Input
-              placeholder="@username"
-              value={parentUsername}
-              onChange={(e) => setParentUsername(e.target.value)}
-              className="mb-3 rounded-lg"
-            />
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                className="flex-1"
-                onClick={() => setShowParentForm(false)}
-              >
-                Bekor qilish
-              </Button>
-              <Button
-                variant="hero"
-                className="flex-1"
-                onClick={handleSendToParent}
-                disabled={sending}
-              >
-                <Send className="mr-1" size={16} />
-                {sending ? "Yuborilmoqda..." : "Yuborish"}
-              </Button>
-            </div>
-          </div>
-        )}
+        <Button
+          variant="outline"
+          className="w-full py-4 rounded-xl"
+          onClick={() => navigate("/ish-turi")}
+        >
+          Yangi tekshiruv
+        </Button>
       </div>
     </div>
   );
