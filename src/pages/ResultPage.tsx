@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 const ResultPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { result, subject, workType } = location.state || {};
+  const { result, subject, workType, grade } = location.state || {};
 
   if (!result) {
     return (
