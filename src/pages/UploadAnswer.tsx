@@ -16,7 +16,7 @@ const workTypeLabels: Record<string, string> = {
 
 const UploadAnswer = () => {
   const navigate = useNavigate();
-  const { workType, subject } = useParams();
+  const { workType, subject, grade } = useParams();
   const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
