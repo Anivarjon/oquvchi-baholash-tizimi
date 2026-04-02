@@ -18,34 +18,6 @@ const ResultPage = () => {
     );
   }
 
-  const handleSendToParent = async () => {
-    if (!parentUsername.trim()) {
-      toast.error("Iltimos, ota-ona Telegram username kiriting!");
-      return;
-    }
-    setSending(true);
-    try {
-      const message = `📚 *${workType} - ${subject}*\n\n` +
-        `📊 Baho: *${result.grade}*\n\n` +
-        `✅ To'g'ri javoblar: ${result.correct || "-"}\n` +
-        `❌ Xatolar: ${result.errors || "-"}\n\n` +
-        `💡 Tavsiyalar:\n${result.recommendations || "-"}\n\n` +
-        `📝 Kamchiliklar:\n${result.weaknesses || "-"}`;
-
-      const { error } = await supabase.functions.invoke("send-telegram", {
-        body: { username: parentUsername.trim(), message },
-      });
-      if (error) throw error;
-      toast.success("Natija ota-onaga yuborildi!");
-      setShowParentForm(false);
-    } catch (err: any) {
-      console.error(err);
-      toast.error("Xatolik yuz berdi. Telegram username to'g'riligini tekshiring.");
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col px-4 py-8 animate-fade-in">
       <div className="max-w-md w-full mx-auto">
