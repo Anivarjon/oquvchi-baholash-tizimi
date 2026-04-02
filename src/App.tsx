@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index";
 import WorkTypeSelect from "./pages/WorkTypeSelect";
 import SubjectSelect from "./pages/SubjectSelect";
+import GradeSelect from "./pages/GradeSelect";
 import UploadAnswer from "./pages/UploadAnswer";
 import ResultPage from "./pages/ResultPage";
 import NotFound from "./pages/NotFound";
