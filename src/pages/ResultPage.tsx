@@ -1,10 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Send, MessageSquare, CheckCircle2, AlertTriangle } from "lucide-react";
-import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
-import { Input } from "@/components/ui/input";
+import { ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 
 const ResultPage = () => {
   const navigate = useNavigate();
