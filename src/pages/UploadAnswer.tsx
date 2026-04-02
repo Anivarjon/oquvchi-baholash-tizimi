@@ -51,6 +51,7 @@ const UploadAnswer = () => {
           result: data,
           subject: decodeURIComponent(subject || ""),
           workType: workTypeLabels[workType || ""] || workType,
+          grade: parseInt(grade || "5"),
         },
       });
     } catch (err: any) {
